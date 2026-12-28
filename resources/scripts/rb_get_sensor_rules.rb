@@ -222,7 +222,8 @@ cdomain = File.read('/etc/redborder/cdomain').strip rescue 'redborder.cluster'
 @chef=ChefAPI.new(
   server: @weburl,
   use_ssl: true,
-  ssl_insecure: true,
+  # Chef creates the file when the certificate of the manager is valid
+  ssl_insecure: !File.exist?("/etc/redborder/manager-tls/#{@weburl}"),
   client_name: @client_name,
   key_file: "/etc/chef/client.pem" 
 )
